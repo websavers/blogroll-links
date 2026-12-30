@@ -197,7 +197,7 @@ function blogroll_links_text($text){
 function blogroll_links_admin(){
   
     if (function_exists('add_options_page')) {
-        add_options_page('Blogroll Links', 'Blogroll Links', 1, basename(__FILE__), 'blogroll_links_admin_panel');
+        add_options_page('Blogroll Links', 'Blogroll Links', 'manage_options', basename(__FILE__), 'blogroll_links_admin_panel');
     }
     
 }
@@ -210,7 +210,7 @@ function blogroll_links_admin_panel(){
       add_option('blogroll_links_default_sort_by', 'post_date', 'Blogroll Links - default sort by');
       add_option('blogroll_links_default_sort_order', 'DESC', 'Blogroll Links - default sort order');
       
-      if (isset($_POST['info_update'])) {
+      if (isset($_POST['info_update']) && current_user_can('manage_options') && check_admin_referer('blogroll_links_settings')) {
           // update settings          
           //update_option('blogroll_links_new_window', ($_POST['new-window'] == 'on')? 'yes':'no' );
           update_option('blogroll_links_default_sort_by', $_POST['blogroll_links_default_category_slug']);
@@ -226,20 +226,21 @@ function blogroll_links_admin_panel(){
 ?>
 <div class=wrap>
   <form method="post">
+    <?php wp_nonce_field('blogroll_links_settings'); ?>
     <h2>Blogroll Links Plugin Options</h2>
     <h3 class="title">Default Settings</h3>
     <table class="form-table">
       <tr valign="top">
         <th scope="row"><label for="blogroll_links_default_category_slug">Category Slug</label></th>
-        <td><input class="regular-text" type="text" id="blogroll_links_default_category_slug" name="blogroll_links_default_category_slug" value="<?php echo $default_category_slug; ?>" /></td>
+        <td><input class="regular-text" type="text" id="blogroll_links_default_category_slug" name="blogroll_links_default_category_slug" value="<?php echo esc_attr($default_category_slug); ?>" /></td>
       </tr>
       <tr valign="top">
         <th scope="row"><label for="blogroll_links_default_sort_by">Sort-By</label></th>
-        <td><input class="regular-text" type="text" id="blogroll_links_default_sort_by" name="blogroll_links_default_sort_by" value="<?php echo $default_sort_by; ?>" /></td>
+        <td><input class="regular-text" type="text" id="blogroll_links_default_sort_by" name="blogroll_links_default_sort_by" value="<?php echo esc_attr($default_sort_by); ?>" /></td>
       </tr>
       <tr valign="top">
         <th scope="row"><label for="blogroll_links_default_sort_order">Sort Order</label></th>
-        <td><input class="regular-text" type="text" id="blogroll_links_default_sort_order" name="blogroll_links_default_sort_order" value="<?php echo $default_sort_order; ?>" /></td>
+        <td><input class="regular-text" type="text" id="blogroll_links_default_sort_order" name="blogroll_links_default_sort_order" value="<?php echo esc_attr($default_sort_order); ?>" /></td>
       </tr>
     </table>
     <p class="submit">
