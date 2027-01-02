@@ -140,7 +140,7 @@ function blogroll_links_handler($atts) {
 // This function supports a previous (now deprecated) syntax
 function blogroll_links_text($text){
   
-    global $wpdb, $table_prefix;
+    
     
     // Only perform plugin functionality if post/page contains <!-- show-blogroll-links -->
     while (preg_match("{<!--blogroll-links\b(.*?)-->.*?<!--/blogroll-links-->}", $text, $matches)) {
@@ -171,9 +171,9 @@ function blogroll_links_text($text){
         }
         
 
-	$sql = sprintf("SELECT term_id FROM wp_terms WHERE slug = '%s' LIMIT 1", $category_slug);
-    $results = $wpdb->get_results($sql);
-	$category_id = $results[0]->term_id;
+	$term = get_term_by('slug', $category_slug, 'link_category');
+    $category_id = $term ? $term->term_id : 0;
+	
 
 	// error_log(var_export($results, true));
 
